@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261214a">
+<link rel="stylesheet" href="css/style.css?v=20261214b">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -50,7 +50,7 @@
     <p class="lede">Every email, video call and chatbot reply passes through a data centre: a shed full of computers that never sleep and must be kept cool. The industry calls Europe's five traditional hubs FLAP-D: Frankfurt, London, Amsterdam, Paris and Dublin.</p>
     <p>Where data centres cluster, the grid strains. In Ireland they used <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">23% of all metered electricity</a> in 2025, up from 5% a decade earlier and close to the 28% used by every home in the country. Amsterdam put new ones on hold in 2019.</p>
     <p>Artificial intelligence is bringing a new wave. Requests to plug data centres into <a href="https://dati.terna.it/connessioni/econnextion#utenti-di-consumo">Italy's high-voltage grid</a> leapt from about 30 gigawatts (GW) at the end of 2024 to 108GW in October 2026; a gigawatt is roughly the output of a large power station. Only 1.9GW has reached the final stage. Brussels wants more still: in June the European Commission <a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654">proposed a law</a> to triple the EU's data-centre capacity within five to seven years.</p>
-    <p>Yet the EU barely knows what it has. Since 2024 every large data centre must report its energy use to the Commission. In the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0500">first round</a> only 770 did, and in six countries none. Of the heat they give off, just 1.8% is put to any use.</p>
+    <p>Yet the EU barely knows what it has. Since 2024 every large data centre must report its energy use to the Commission. Two years on, its <a href="https://link.europa.eu/q7x39t">figures for 2025</a> cover only 15 of the 27 member countries, and Ireland is missing. In the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0500">first round</a>, just 1.8% of the heat data centres gave off was put to any use.</p>
     <p class="note">All figures are official, except the IEA estimates in the world section. Sources are at the bottom of the page.</p>
     </div>
   </div>
@@ -61,12 +61,12 @@
   <div class="section-head">
     <p class="eyebrow">01 · Europe</p>
     <h2>Where Europe's data centres are</h2>
-    <p class="dek">Since 2024 every EU data centre drawing at least 500 kilowatts must report its energy and water use to Brussels. Germany, which already required it by law, sent the most reports, 335, covering 4.6 terawatt-hours (TWh); six countries sent none. The map is a floor, not a census: Irish data centres reported 1.4TWh for 2023, while Ireland's statisticians metered 7TWh for 2024.</p>
+    <p class="dek">Since 2024 every EU data centre drawing at least 500 kilowatts must report its energy and water use to Brussels. So far 1,053 have reported for 2025, using 27 terawatt-hours (TWh). Germany, which already required it by law, has the most: 454. The map is a floor, not a census. Ireland, whose data centres used 7.7TWh in 2025, is missing altogether.</p>
   </div>
   <figure class="viz">
     <div class="viz-head">
       <div class="viz-title">What large data centres reported to the EU, country by country</div>
-      <div class="viz-sub">Large data centres must report to the EU · first round, filed in 2024 for 2023 · hover over or tap a country</div>
+      <div class="viz-sub">Large data centres must report to the EU · 2025, or 2024 (hatched) where 2025 is not out yet · hover over or tap a country</div>
     </div>
     <div class="eu-layout">
       <div class="viz-canvas" id="eu-map"></div>
@@ -74,27 +74,27 @@
         <div class="map-bar"><div class="map-switch" id="eu-switch" role="group" aria-label="Map view"><button type="button" data-view="rep" aria-pressed="true">Data centres</button><button type="button" data-view="gwh" aria-pressed="false">Electricity used</button><button type="button" data-view="mw" aria-pressed="false">Computer power</button></div></div>
         <div class="legend" id="eu-legend"></div>
         <p class="flapd-title">The FLAP-D hubs</p>
-        <p class="flapd-sub">Europe's five traditional data-centre cities, inside the dashed band. Counts are national.</p>
+        <p class="flapd-sub">Europe's five traditional data-centre cities, inside the dashed band. Counts are national, for 2025.</p>
         <div class="flapd-list">
-          <div class="fl"><span class="letter">F</span><b>Frankfurt <small>Germany · 335 reported</small></b><p>The city has zoned where data centres may and may not go since 2022, says the <a href="https://starweb.hessen.de/cache/DRS/21/1/01061.pdf">state government</a>.</p></div>
+          <div class="fl"><span class="letter">F</span><b>Frankfurt <small>Germany · 454 reported</small></b><p>The city has zoned where data centres may and may not go since 2022, says the <a href="https://starweb.hessen.de/cache/DRS/21/1/01061.pdf">state government</a>.</p></div>
           <div class="fl"><span class="letter">L</span><b>London <small>United Kingdom · outside the EU</small></b><p>Data centres used up West London's spare grid capacity for the rest of the decade, the <a href="https://www.london.gov.uk/sites/default/files/checked_westlondoncapacity_0.pdf">Greater London Authority</a> said in 2022.</p></div>
-          <div class="fl"><span class="letter">A</span><b>Amsterdam <small>Netherlands · 85 reported</small></b><p>Most of the country's 200-odd data centres sit <a href="https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity">around Amsterdam</a>.</p></div>
-          <div class="fl"><span class="letter">P</span><b>Paris <small>France · 133 reported</small></b><p>Île-de-France holds over 70% of the power of the sites surveyed by <a href="https://www.arcep.fr/fileadmin/user_upload/observatoire/enquete-pns/edition-2026/enquete-annuelle-pour-un-numerique-soutenable_edition2026_mai2026.pdf">Arcep</a>, the telecoms regulator.</p></div>
-          <div class="fl"><span class="letter">D</span><b>Dublin <small>Ireland · 18 reported</small></b><p>Data centres use about half the metered electricity around Dublin, the <a href="https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/">energy regulator</a> reckons.</p></div>
+          <div class="fl"><span class="letter">A</span><b>Amsterdam <small>Netherlands · 80 reported</small></b><p>Most of the country's 200-odd data centres sit <a href="https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity">around Amsterdam</a>.</p></div>
+          <div class="fl"><span class="letter">P</span><b>Paris <small>France · 193 reported</small></b><p>Île-de-France holds over 70% of the power of the sites surveyed by <a href="https://www.arcep.fr/fileadmin/user_upload/observatoire/enquete-pns/edition-2026/enquete-annuelle-pour-un-numerique-soutenable_edition2026_mai2026.pdf">Arcep</a>, the telecoms regulator.</p></div>
+          <div class="fl"><span class="letter">D</span><b>Dublin <small>Ireland · not published</small></b><p>Data centres use about half the metered electricity around Dublin, the <a href="https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/">energy regulator</a> reckons.</p></div>
         </div>
       </div>
     </div>
-    <p class="viz-note">Many data centres did not report, so these figures are a floor. Countries in pink sent nothing. Computer power is what the servers can draw, before cooling. Britain, Norway and Switzerland are outside the EU's database.</p>
+    <p class="viz-note">Many data centres do not report, so these figures are a floor. Hatched countries show 2024, as their 2025 figures are not out yet; pink means none on record for either year; striped, not published. Computer power is what the servers can draw, before cooling. Britain, Norway and Switzerland are outside the EU's database.</p>
     <details class="data-table">
       <summary>View as table</summary>
       <div class="table-scroll">
       <table id="eu-table">
-        <thead><tr><th>Country</th><th>Data centres that reported</th><th>Electricity used in 2023, GWh</th><th>Computer power, MW</th></tr></thead>
+        <thead><tr><th>Country</th><th>Year</th><th>Data centres that reported</th><th>Electricity used, GWh</th><th>Computer power, MW</th></tr></thead>
         <tbody></tbody>
       </table>
       </div>
     </details>
-    <figcaption class="src">Source: European Commission, <a href="https://op.europa.eu/en/publication-detail/-/publication/83be4c3e-5c79-11f0-a9d0-01aa75ed71a1/language-en">first technical report on data centres</a> (2025), Tables 13 and 24, and report <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0500">COM(2026) 500</a>. Boundaries: Eurostat GISCO, © EuroGeographics.</figcaption>
+    <figcaption class="src">Source: European Commission, <a href="https://link.europa.eu/q7x39t">dashboard of the EU database on data centres</a> (update of 26 November 2026); for Ireland, its <a href="https://op.europa.eu/en/publication-detail/-/publication/83be4c3e-5c79-11f0-a9d0-01aa75ed71a1/language-en">first technical report</a> (2025). Boundaries: Eurostat GISCO, © EuroGeographics.</figcaption>
   </figure>
 </section>
 
@@ -117,7 +117,7 @@
     <article class="cc" id="c-ie" style="--c:#C53A19">
       <div class="cc-head"><h3>Ireland</h3><span class="hub">Dublin</span></div>
       <p class="verdict">Where data centres weigh most.</p>
-      <div class="chips"><div class="chip"><span class="cv">18</span><span class="cl">reported to the EU in 2024; there is no national count</span></div><div class="chip"><span class="cv">5.8GW</span><span class="cl">of extra demand expected in the medium term</span></div></div>
+      <div class="chips"><div class="chip"><span class="cv">18</span><span class="cl">reported to the EU for 2023; later years are not published, and there is no national count</span></div><div class="chip"><span class="cv">5.8GW</span><span class="cl">of extra demand expected in the medium term</span></div></div>
       <p class="one">Newcomers must bring their own generation or storage and match 80% of their use with new Irish renewables.</p>
       <p class="cc-src">Sources: <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">CSO</a>, <a href="https://www.cru.ie/about-us/news/the-cru-publishes-its-decision-on-new-electricity-connection-policy-for-data-centres/">CRU</a></p>
     </article>
@@ -159,14 +159,14 @@
     <article class="cc" id="c-it">
       <div class="cc-head"><h3>Italy</h3><span class="hub alt">Milan</span></div>
       <p class="verdict">Nobody counts them; everybody wants to plug in.</p>
-      <div class="chips"><div class="chip"><span class="cv">23</span><span class="cl">reported to the EU in 2024; there is no national count</span></div><div class="chip"><span class="cv">108GW</span><span class="cl">requested from the high-voltage grid (Oct 2026)</span></div></div>
+      <div class="chips"><div class="chip"><span class="cv">42</span><span class="cl">reported to the EU for 2025; there is no national count</span></div><div class="chip"><span class="cv">108GW</span><span class="cl">requested from the high-voltage grid (Oct 2026)</span></div></div>
       <p class="one">Requests have more than tripled since 2024, 44% of them in Lombardy; only 1.9GW has reached the final stage.</p>
       <p class="cc-src">Sources: <a href="https://dati.terna.it/connessioni/econnextion#utenti-di-consumo">Terna</a> (<a href="https://dati.terna.it/download-center">data</a>, <a href="https://www.arera.it/fileadmin/allegati/operatori/pds/25/Presentazione_della_consultazione_pubblica_sul_Piano_di_sviluppo_2025.pdf">plan</a>), Chamber of Deputies (<a href="https://temi.camera.it/leg19/provvedimento/d-l-21-2026-misure-urgenti-per-la-riduzione-del-costo-dell-energia-per-la-competitivit-delle-imprese-e-la-decarbonizzazione-delle-industrie.html">decree</a>, <a href="https://www.camera.it/leg19/126?tab=&amp;leg=19&amp;idDocumento=1928&amp;sede=&amp;tipo=">bill</a>)</p>
     </article>
     <article class="cc" id="c-es">
       <div class="cc-head"><h3>Spain</h3><span class="hub alt">Aragón</span></div>
       <p class="verdict">Grid permits for four times what it expects to need.</p>
-      <div class="chips"><div class="chip"><span class="cv">42</span><span class="cl">reported to the EU in 2024; there is no national count</span></div><div class="chip"><span class="cv">6.8GW</span><span class="cl">of national-grid access granted, just 1MW of it running (Oct 2026)</span></div></div>
+      <div class="chips"><div class="chip"><span class="cv">40</span><span class="cl">reported to the EU for 2025; there is no national count</span></div><div class="chip"><span class="cv">6.8GW</span><span class="cl">of national-grid access granted, just 1MW of it running (Oct 2026)</span></div></div>
       <p class="one">More than 15GW granted counting local grids; since November a decree makes big newcomers back 80% of their use with new renewables, hour by hour.</p>
       <p class="cc-src">Sources: <a href="https://www.ree.es/es/clientes/consumidor/acceso-conexion/conoce-el-estado-de-las-solicitudes">Red Eléctrica</a>; MITECO (<a href="https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/agosto/-el-gobierno-plantea-impulsar-los-centros-de-datos-sostenibles--.html">August</a>, <a href="https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/octubre/reunion-del-miteco-y-el-gobierno-de-aragon-para-tratar-la-nueva-.html">October</a>); Official Gazette (<a href="https://www.boe.es/boe/dias/2026/11/21/pdfs/BOE-A-2026-24439.pdf">decree</a>)</p>
     </article>
@@ -179,52 +179,52 @@
   <div class="section-head">
     <p class="eyebrow">03 · The world</p>
     <h2>How Europe compares with the world</h2>
-    <p class="dek">Worldwide, data centres used about 416TWh in 2024, roughly 1.5% of all electricity, by the reckoning of the International Energy Agency (IEA), an intergovernmental body. America accounted for 44%, China for a quarter and Europe for a sixth. The Middle East, Africa and Latin America together used about 1%. Few governments count their own: America's Department of Energy puts its figure at 192TWh for 2024, five European governments count 26TWh between them, and China's energy regulator says its “computing-power centres” used 170TWh in 2025.</p>
+    <p class="dek">Worldwide, data centres used about 485TWh in 2025, roughly 1.5% of all electricity, by the reckoning of the International Energy Agency (IEA), an intergovernmental body. America accounted for almost half, China for about a quarter and Europe for about a seventh. The Middle East, Africa and Latin America together used about 1%. Few governments count their own: America's Department of Energy puts its figure at 192TWh for 2024, five European governments count 26TWh between them, and China's energy regulator says its “computing-power centres” used 170TWh in 2025.</p>
   </div>
   <figure class="viz">
     <div class="viz-head">
       <div class="viz-title">How much electricity data centres use</div>
-      <div class="viz-sub">IEA estimates for 2024, by region, in terawatt-hours (TWh) · the boxes add up to the world total · rings mark countries whose government publishes its own figure · hover over or tap a region</div>
+      <div class="viz-sub">IEA estimates for 2025, by region, in terawatt-hours (TWh) · the boxes add up to the world total · rings mark countries whose government publishes its own figure · hover over or tap a region</div>
     </div>
     <div class="world-grid">
       <div class="viz-canvas" id="world-map"></div>
       <div>
-        <div class="treemap" id="treemap" role="img" aria-label="Treemap of data-centre electricity in 2024 by world region, IEA estimates"></div>
+        <div class="treemap" id="treemap" role="img" aria-label="Treemap of data-centre electricity in 2025 by world region, IEA estimates"></div>
         <p class="tm-total" id="tm-total"></p>
       </div>
     </div>
     <div class="legend" id="world-legend"></div>
-    <p class="viz-note">The IEA's figures are model estimates; its Europe includes Britain, Norway, Switzerland, Türkiye and Ukraine. About 7TWh of its world total is not assigned to any region it lists; by its own definitions that is Russia and Central Asia, which publish no figures either. "Canada and Mexico", "other Asia-Pacific" and that remainder are our subtractions. The governments' own figures, in the rings and the table, measure in different ways and years.</p>
+    <p class="viz-note">The IEA's figures are model estimates; its Europe includes Britain, Norway, Switzerland, Türkiye and Ukraine. About 6TWh of its world total is not assigned to any region it lists; by its own definitions that is Russia and Central Asia, which publish no figures either. "Canada and Mexico", "the rest of Asia-Pacific" and that remainder are our subtractions. The governments' own figures, in the rings and the table, measure in different ways and years.</p>
     <details class="data-table">
       <summary>View as table</summary>
       <div class="table-scroll">
       <table id="world-table">
-        <thead><tr><th>Region</th><th>2024, TWh</th><th>Share of the world</th><th>Governments' own figures in the region</th></tr></thead>
+        <thead><tr><th>Region</th><th>2025, TWh</th><th>Share of the world</th><th>Governments' own figures in the region</th></tr></thead>
         <tbody></tbody>
       </table>
       </div>
     </details>
-    <figcaption class="src">Sources: IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai"><em>Key Questions on Energy and AI</em></a> (2026), Annex A, Table A.4 (licence CC BY-NC-SA 4.0), and the <a href="https://www.iea.org/reports/southeast-asia-energy-outlook-2026/energy-outlook-to-2050-based-on-today-s-policy-settings"><em>Southeast Asia Energy Outlook 2026</em></a> for Japan and Korea and South-East Asia. Governments' own figures: United States, <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">Department of Energy</a>; Australia, <a href="https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-esoo-data-centre-forecasting-overview.pdf">AEMO</a>; Singapore, <a href="https://www.mddi.gov.sg/newsroom/closing-speech-by-sms-tan-kiat-how-for-the-second-reading-of-the-digital-infrastructure-bill/">digital ministry</a>; China, <a href="https://www.nea.gov.cn/20260710/082757047b114b2798fcdeec42673e18/c.html">energy regulator</a> (reported by Xinhua); Europe, as in the cards. Our sums. Boundaries: Eurostat GISCO, © EuroGeographics.</figcaption>
+    <figcaption class="src">Sources: IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai"><em>Key Questions on Energy and AI</em></a> (2026), Annex A, Table A.4 (licence CC BY-NC-SA 4.0), and, for the 2024 split of Asia-Pacific, the <a href="https://www.iea.org/reports/southeast-asia-energy-outlook-2026/energy-outlook-to-2050-based-on-today-s-policy-settings"><em>Southeast Asia Energy Outlook 2026</em></a>. Governments' own figures: United States, <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">Department of Energy</a>; Australia, <a href="https://www.aemo.com.au/-/media/files/electricity/nem/planning_and_forecasting/nem_esoo/2026/2026-esoo-data-centre-forecasting-overview.pdf">AEMO</a>; Singapore, <a href="https://www.mddi.gov.sg/newsroom/closing-speech-by-sms-tan-kiat-how-for-the-second-reading-of-the-digital-infrastructure-bill/">digital ministry</a>; China, <a href="https://www.nea.gov.cn/20260710/082757047b114b2798fcdeec42673e18/c.html">energy regulator</a> (reported by Xinhua); Europe, as in the cards. Our sums. Boundaries: Eurostat GISCO, © EuroGeographics.</figcaption>
   </figure>
 
   <div class="versus">
     <div class="vs" style="--c:#33503D">
       <h4>Europe</h4>
-      <div class="n">68 <small>TWh in 2024, IEA estimate</small></div>
-      <p>Five governments publish their own figures, adding up to 26TWh. The EU's new database drew reports from only 770 large data centres, using 14TWh in 2023.</p>
+      <div class="n">72 <small>TWh in 2025, IEA estimate</small></div>
+      <p>Five governments publish their own figures, adding up to 26TWh. The EU's new database has reports from only 1,053 large data centres for 2025 so far, using 27TWh.</p>
     </div>
     <div class="vs" style="--c:#C53A19">
       <h4>United States</h4>
-      <div class="n">183 <small>TWh in 2024, IEA estimate</small></div>
+      <div class="n">224 <small>TWh in 2025, IEA estimate</small></div>
       <p>The Department of Energy's own figure is 192TWh for 2024, 4.7% of America's electricity; it expects about 12% by 2030.</p>
     </div>
     <div class="vs" style="--c:#302B72">
       <h4>China</h4>
-      <div class="n">102 <small>TWh in 2024, IEA estimate</small></div>
+      <div class="n">117 <small>TWh in 2025, IEA estimate</small></div>
       <p>The energy regulator says “computing-power centres”, which may include more than data centres, used 170TWh in 2025, 1.6% of China's power. The government also counts server racks: 13.7m at the end of 2025.</p>
     </div>
   </div>
-  <p class="versus-src">Sources: IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai"><em>Key Questions on Energy and AI</em></a> (2026). United States, <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">Department of Energy</a>; Europe, the cards above and the <a href="https://op.europa.eu/en/publication-detail/-/publication/83be4c3e-5c79-11f0-a9d0-01aa75ed71a1/language-en">European Commission</a>; China, the <a href="https://www.nea.gov.cn/20260710/082757047b114b2798fcdeec42673e18/c.html">energy regulator</a> (reported by Xinhua) and, for racks, the <a href="https://www.nda.gov.cn/sjj/swdt/xwfb/0608/ff808081-9e81e648-019e-a78ceae4-00c3.pdf">National Data Administration</a>; South-East Asia, <a href="https://www.iea.org/reports/southeast-asia-energy-outlook-2026/energy-outlook-to-2050-based-on-today-s-policy-settings">IEA</a>.</p>
+  <p class="versus-src">Sources: IEA, <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai"><em>Key Questions on Energy and AI</em></a> (2026). United States, <a href="https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025">Department of Energy</a>; Europe, the cards above and the European Commission's <a href="https://link.europa.eu/q7x39t">dashboard</a>; China, the <a href="https://www.nea.gov.cn/20260710/082757047b114b2798fcdeec42673e18/c.html">energy regulator</a> (reported by Xinhua) and, for racks, the <a href="https://www.nda.gov.cn/sjj/swdt/xwfb/0608/ff808081-9e81e648-019e-a78ceae4-00c3.pdf">National Data Administration</a>.</p>
 </section>
 
 <!-- ================= 04 · METHODOLOGY (brief, collapsed by default) ================= -->
@@ -244,11 +244,11 @@
       </div>
       <div class="srcrow">
         <dt>The Europe map</dt>
-        <dd>What data centres reported to the European database on data centres in its first round, filed in 2024 for the year 2023: Tables 13 and 24 of the Commission's <a href="https://op.europa.eu/en/publication-detail/-/publication/83be4c3e-5c79-11f0-a9d0-01aa75ed71a1/language-en">first technical report</a> (2025). Only data centres with at least 500 kilowatts of computers must report (300 in Germany), and many did not. The Commission's <a href="https://link.europa.eu/q7x39t">dashboard</a> of later rounds (1,053 data centres in 15 countries at its update of 26 November 2026) still lacks Ireland and 11 other members, so it is not used. The 1.8 per cent of heat reused is from <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0500">report COM(2026) 500</a>.</dd>
+        <dd>What data centres reported to the European database on data centres, as the Commission publishes it on its <a href="https://link.europa.eu/q7x39t">dashboard</a> (update of 26 November 2026, read on 14 December): figures for 2025 where a country has them, otherwise for 2024 (hatched). The dashboard does not say which year its periods cover; we read them as the year of the data, because its figures for 2023 match the report's for 2023 country by country. Reports for 2025 are still coming in: in September the dashboard showed 773 data centres in 11 countries. Ireland is on it for no year; the Commission's <a href="https://op.europa.eu/en/publication-detail/-/publication/83be4c3e-5c79-11f0-a9d0-01aa75ed71a1/language-en">first technical report</a> (2025) gives it 18 data centres using 1.4TWh in 2023. Where a country has only one or two reporting data centres, the dashboard shows no energy or power. The dashboard counts fewer data centres for 2023 than that report did (642 against 770), so the two are not mixed on the map. Only data centres with at least 500 kilowatts of computers must report (300 in Germany), and many do not. The computer power on the dashboard is far from the report's for the same year, and jumps from year to year (Germany: 2.6GW for 2024, 1.5GW for 2025), so treat it as rough. The 1.8 per cent of heat reused is from <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0500">report COM(2026) 500</a>, on the first round.</dd>
       </div>
       <div class="srcrow">
         <dt>Countries and the world</dt>
-        <dd>Each card names its sources; years and definitions differ, as the note under the cards explains. The Dutch figure for 2025 is provisional. France's 5TWh is from RTE's <a href="https://assets.rte-france.com/prod/public/2026-12/2026-12-02-dossier-fe-point-etape.pdf">December 2026 study</a>; its older key-figures page says about 10TWh, and the ministry's <a href="https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024">statisticians</a> put 2024 at 4.3–6TWh, 1–1.5% of French power (the ~1% share is our arithmetic). Britain's 4.6TWh is NESO's modelled figure for the 2025 financial year, cut from 7.6TWh in its earlier scenarios. China's 170TWh comes from statements by its energy regulator reported by state media, not from a statistical release. Italy's grid requests are Terna's official figures at 31 October 2026; its dashboard is updated monthly. World: IEA, <em>Key Questions on Energy and AI</em> (April 2026), Table A.4, and its <em>Southeast Asia Energy Outlook 2026</em> for Japan and Korea and South-East Asia; IEA estimates for 2024 that add up to 416TWh. Canada and Mexico (187 − 183), other Asia-Pacific (150 − 102 − 22.3 − 11.3) and the unassigned remainder (Russia and Central Asia) are our subtractions. The US government figure is modelled, partly from commercial server-sales data. The totals, shares and comparisons such as "a fifth" are our own arithmetic, and they add up figures from different years.</dd>
+        <dd>Each card names its sources; years and definitions differ, as the note under the cards explains. The Dutch figure for 2025 is provisional. France's 5TWh is from RTE's <a href="https://assets.rte-france.com/prod/public/2026-12/2026-12-02-dossier-fe-point-etape.pdf">December 2026 study</a>; its older key-figures page says about 10TWh, and the ministry's <a href="https://www.statistiques.developpement-durable.gouv.fr/la-consommation-delectricite-des-data-centers-en-2024">statisticians</a> put 2024 at 4.3–6TWh, 1–1.5% of French power (the ~1% share is our arithmetic). Britain's 4.6TWh is NESO's modelled figure for the 2025 financial year, cut from 7.6TWh in its earlier scenarios. China's 170TWh comes from statements by its energy regulator reported by state media, not from a statistical release. Italy's grid requests are Terna's official figures at 31 October 2026; its dashboard is updated monthly. World: IEA, <em>Key Questions on Energy and AI</em> (April 2026), Table A.4: IEA estimates for 2025 that add up to 485TWh. Canada and Mexico (229 − 224), the rest of Asia-Pacific (173 − 117) and the unassigned remainder (Russia and Central Asia) are our subtractions. The IEA splits Asia-Pacific further only for 2024, in its <em>Southeast Asia Energy Outlook 2026</em>. Its <em>World Energy Outlook 2026</em> (November) puts America at “around 200TWh” in 2025, below the table's 224TWh, but gives no figures by region. The US government figure is modelled, partly from commercial server-sales data. The totals, shares and comparisons such as "a fifth" are our own arithmetic, and they add up figures from different years.</dd>
       </div>
       <div class="srcrow">
         <dt>Corrections</dt>
@@ -262,8 +262,9 @@
 <!-- ================= CREDITS (menu bar and footer come from the WordPress site) ================= -->
 <p class="credits">Concept: <a href="https://www.linkedin.com/in/jacopo-ottaviani/">Jacopo Ottaviani</a> and <a href="https://www.linkedin.com/in/stefano-liberti-43632330/">Stefano Liberti</a>. Data and design: <a href="https://www.linkedin.com/in/jacopo-ottaviani/">Jacopo Ottaviani</a>. Editing: <a href="https://www.linkedin.com/in/stefano-liberti-43632330/">Stefano Liberti</a>. Text and visualisations CC BY 4.0. Feedback and corrections: <a href="mailto:dataviz@thecormoran.com?subject=Feedback%3A%20Dossier%20N%C2%BA%203%20%E2%80%94%20Europe%27s%20Data%20Centres">dataviz@thecormoran.com</a>.</p>
 
-<script src="data/dossier-data.js?v=20261214a"></script>
-<script src="data/geo.js?v=20261214a"></script>
-<script src="js/main.js?v=20261214a"></script>
+<script src="data/dossier-data.js?v=20261214b"></script>
+<script src="data/geo.js?v=20261214b"></script>
+<script src="js/main.js?v=20261214b"></script>
+<script src="js/compare.js?v=20261214c" data-version="v2" data-other="v1/"></script>
 </body>
 </html>

@@ -71,15 +71,17 @@
 
   /* ============================================================
      01 · EUROPE — what data centres reported to the EU's database, per
-     country, three views; the FLAP-D hubs marked on top
+     country (2025, or 2024 hatched where 2025 is not out), three views;
+     the FLAP-D hubs marked on top
      ============================================================ */
   (function europeMap() {
     const host = document.getElementById("eu-map");
     if (!host || !G) return;
     const E = G.europe, C = D.countries;
     const RAMP = ["#EFE7A6", "#C4D29A", "#8FB283", "#5C8868", "#33503D"];
-    const NONE = "#E3C3C9";   /* reported nothing: a pale tint of the brand pink */
-    const row = k => { const c = C[k]; return { k, name: c[0], rep: c[1], gwh: c[2], mw: c[3] }; };
+    const NONE = "#E3C3C9";   /* nothing on record: a pale tint of the brand pink */
+    const NOFIG = "url(#eu-nofig)";   /* not published (Ireland), or figures withheld for so few data centres */
+    const row = k => { const c = C[k]; return { k, name: c[0], rep: c[1], gwh: c[2], mw: c[3], yr: c[4], np: c[1] === null }; };
     const fmtE = g => g >= 1000 ? (g / 1000).toFixed(1) + " TWh" : Math.round(g) + " GWh";
     const fmtP = m => m >= 10 ? fmtN(Math.round(m)) + " MW" : m.toFixed(1) + " MW";
     const VIEWS = {
@@ -89,20 +91,22 @@
         key: "Data centres that reported"
       },
       gwh: {
-        breaks: [100, 500, 1000, 2000], labels: ["none", "under 100 GWh", "100–499", "500–999", "1–2 TWh", "2 TWh or more"],
+        breaks: [100, 500, 1000, 3000], labels: ["none", "under 100 GWh", "100–499", "500–999", "1–3 TWh", "3 TWh or more"],
         value: r => r.gwh, fmt: r => fmtE(r.gwh),
-        key: "Electricity they reported using in 2023"
+        key: "Electricity they reported using"
       },
       mw: {
-        breaks: [10, 50, 100, 250], labels: ["none", "under 10 MW", "10–49", "50–99", "100–249", "250 MW or more"],
+        breaks: [10, 50, 250, 1000], labels: ["none", "under 10 MW", "10–49", "50–249", "250–999", "1,000 MW or more"],
         value: r => r.mw, fmt: r => fmtP(r.mw),
         key: "Power of the computers they reported"
       }
     };
     let view = "rep";
     const colorOf = (r, v) => {
+      if (r.np) return NOFIG;
       if (r.rep === 0) return NONE;
       const V = VIEWS[v], x = V.value(r);
+      if (x === null) return NOFIG;
       let i = 0; while (i < V.breaks.length && x >= V.breaks[i]) i++;
       return RAMP[i];
     };
@@ -110,7 +114,14 @@
     const svg = el("svg", { viewBox: `0 0 ${E.w} ${E.h}`, role: "img",
       "aria-label": "Map of Europe: what large data centres reported to the EU, by country, with the five FLAP-D hubs and the area they span marked" }, host);
     svg.classList.add("eu-map");
-    const gCtx = el("g", {}, svg), gData = el("g", {}, svg), gTiny = el("g", {}, svg),
+    /* stripes for "not published"; fine hatching laid over 2024 figures */
+    const defs = el("defs", {}, svg);
+    const pNo = el("pattern", { id: "eu-nofig", width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 7, height: 7, fill: LAND }, pNo);
+    el("rect", { width: 2.6, height: 7, fill: "#B9AA89" }, pNo);
+    const pYr = el("pattern", { id: "eu-y2024", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    el("rect", { width: 1.3, height: 6, fill: "#201B12", "fill-opacity": 0.42 }, pYr);
+    const gCtx = el("g", {}, svg), gData = el("g", {}, svg), gYr = el("g", {}, svg), gTiny = el("g", {}, svg),
       gBelt = el("g", {}, svg), gLab = el("g", {}, svg), gHub = el("g", {}, svg);
     const shapes = {};
     for (const k in E.c) {
@@ -118,6 +129,13 @@
       const p = el("path", { d: E.c[k].d, fill: LAND }, C[k] ? gData : gCtx);
       if (C[k]) { p.classList.add("cn", "data"); p.dataset.k = k; shapes[k] = p; }
       else { p.classList.add("ctx"); if (["UK", "NO", "CH"].includes(k)) p.dataset.k = k; }
+    }
+    /* hatching over the countries whose latest figures are for 2024 */
+    const yrHatch = {};
+    for (const k in shapes) if (C[k][4] === "2024") {
+      const h = el("path", { d: E.c[k].d, fill: "url(#eu-y2024)" }, gYr);
+      h.classList.add("yr-hatch");
+      yrHatch[k] = h;
     }
     /* Malta and Luxembourg are too small to point at: give them a dot */
     const tiny = {};
@@ -227,9 +245,10 @@
     function paint() {
       for (const k in shapes) shapes[k].style.fill = colorOf(row(k), view);
       for (const k in tiny) tiny[k].style.fill = colorOf(row(k), view);
+      for (const k in yrHatch) yrHatch[k].style.display = colorOf(row(k), view) === NOFIG ? "none" : "";
       valLabs.forEach(t => {
         const r = row(t.dataset.k), fill = colorOf(r, view);
-        t.textContent = r.rep === 0 ? "none" : VIEWS[view].fmt(r);
+        t.textContent = r.np || r.rep === 0 || VIEWS[view].value(r) === null ? "" : VIEWS[view].fmt(r);
         const dark = fill === RAMP[3] || fill === RAMP[4];
         t.setAttribute("fill", dark ? CREAM : "#201B12");
       });
@@ -239,6 +258,8 @@
       legend.innerHTML =
         `<span class="li" style="flex-basis:100%">${V.key}</span>` +
         `<span class="steps">${V.labels.map((l, i) => `<span class="step"><i style="background:${cols[i]}"></i>${l}</span>`).join("")}</span>` +
+        `<span class="li"><span class="swatch y2024"></span>2024 figure; 2025 not out yet</span>` +
+        `<span class="li"><span class="swatch nofig"></span>not published</span>` +
         `<span class="li"><span class="swatch none"></span>outside the EU</span>` +
         `<span class="li"><span class="swatch hub"></span>FLAP-D hub</span>` +
         `<span class="li"><span class="swatch belt"></span>the FLAP-D area</span>`;
@@ -250,11 +271,15 @@
     const html = k => {
       if (!C[k]) return `<b>${E.c[k].n}</b><div class="tnote" style="color:inherit">Outside the EU, so not covered by its data-centre database.</div>`;
       const r = row(k);
-      return `<b>${r.name}</b>` + (r.rep === 0
-        ? `<div class="tnote" style="color:inherit">No data centre reported to the EU's database in its first round.</div>`
-        : `<div class="trow"><span>data centres that reported</span><span class="v">${fmtN(r.rep)}</span></div>` +
-          `<div class="trow"><span>electricity used, 2023</span><span class="v">${fmtE(r.gwh)}</span></div>` +
-          `<div class="trow"><span>power of their computers</span><span class="v">${fmtP(r.mw)}</span></div>`) +
+      const nd = "not shown";
+      return `<b>${r.name}</b>` + (r.np ? ""
+        : r.rep === 0
+        ? `<div class="tnote" style="color:inherit">No data centre on the Commission's dashboard for 2025 or 2024.</div>`
+        : `<div class="trow"><span>data centres that reported, ${r.yr}</span><span class="v">${fmtN(r.rep)}</span></div>` +
+          `<div class="trow"><span>electricity they used</span><span class="v">${r.gwh === null ? nd : fmtE(r.gwh)}</span></div>` +
+          `<div class="trow"><span>power of their computers</span><span class="v">${r.mw === null ? nd : fmtP(r.mw)}</span></div>` +
+          (r.gwh === null ? `<div class="tnote">The Commission does not show figures for so few data centres.</div>` : "") +
+          (r.yr === "2024" ? `<div class="tnote">Figures for 2024: the 2025 reports are not out yet.</div>` : "")) +
         (D.notes[k] ? `<div class="tnote">${D.notes[k]}</div>` : "");
     };
     let on = null;
@@ -275,15 +300,18 @@
     /* the table under the map */
     const tb = document.querySelector("#eu-table tbody");
     if (tb) {
-      Object.keys(C).map(row).sort((a, b) => b.gwh - a.gwh || b.rep - a.rep || a.name.localeCompare(b.name)).forEach(r => {
+      const v = x => x === null ? "not shown" : fmtN(Math.round(x));
+      Object.keys(C).map(row).sort((a, b) => (b.gwh || 0) - (a.gwh || 0) || (b.rep || 0) - (a.rep || 0) || a.name.localeCompare(b.name)).forEach(r => {
         const hub = Object.keys(D.hubs).find(h => D.hubs[h] === r.k);
         const tr = document.createElement("tr");
         tr.innerHTML = `<td${hub ? ' class="hub"' : ""}>${r.name}${hub ? ` · ${E.cities[hub].n}` : ""}</td>` +
-          (r.rep === 0 ? `<td>0</td><td>–</td><td>–</td>` : `<td>${fmtN(r.rep)}</td><td>${fmtN(Math.round(r.gwh))}</td><td>${fmtN(Math.round(r.mw))}</td>`);
+          (r.np ? `<td>–</td><td colspan="3">not published</td>`
+            : r.rep === 0 ? `<td>–</td><td>0</td><td>–</td><td>–</td>`
+            : `<td>${r.yr}</td><td>${fmtN(r.rep)}</td><td>${v(r.gwh)}</td><td>${v(r.mw)}</td>`);
         tb.appendChild(tr);
       });
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td><b>EU total</b></td><td><b>${fmtN(D.eu.rep)}</b></td><td><b>${fmtN(D.eu.gwh)}</b></td><td><b>${fmtN(Math.round(D.eu.mw))}</b></td>`;
+      tr.innerHTML = `<td><b>Total</b></td><td>mixed</td><td><b>${fmtN(D.eu.rep)}</b></td><td><b>${fmtN(D.eu.gwh)}</b></td><td><b>${fmtN(Math.round(D.eu.mw))}</b></td>`;
       tb.appendChild(tr);
     }
   })();
@@ -323,7 +351,7 @@
   })();
 
   /* ============================================================
-     03 · THE WORLD — the IEA's 2024 estimates by region, on a map and
+     03 · THE WORLD — the IEA's 2025 estimates by region, on a map and
      as a treemap that adds up to the world total; rings mark the
      countries whose governments publish their own figure
      ============================================================ */
@@ -350,7 +378,7 @@
     }
 
     const svg = el("svg", { viewBox: `0 0 ${W.w} ${W.h}`, role: "img",
-      "aria-label": "World map: data-centre electricity in 2024 by region, IEA estimates, with rings on the countries that publish their own figure" }, mapHost);
+      "aria-label": `World map: data-centre electricity in ${Wd.year} by region, IEA estimates, with rings on the countries that publish their own figure` }, mapHost);
     svg.classList.add("world-map");
     const gC = el("g", {}, svg), gR = el("g", {}, svg), gL = el("g", {}, svg);
     const paths = [];
@@ -398,7 +426,7 @@
     const html = (rk, code) => {
       const r = byKey[rk];
       let h = `<b>${r.name}</b>` +
-        `<div class="trow"><span>data centres used, 2024</span><span class="v">${fmtT(r.twh)}</span></div>` +
+        `<div class="trow"><span>data centres used, ${Wd.year}</span><span class="v">${fmtT(r.twh)}</span></div>` +
         `<div class="trow"><span>share of the world</span><span class="v">${pct(r.twh)}</span></div>` +
         `<div class="tnote">${r.derived ? "Our subtraction from the IEA's figures." : "IEA estimate."}${r.note ? " " + r.note : ""}</div>`;
       const o = code && offByCode[code];
@@ -500,7 +528,7 @@
     layoutTreemap();
 
     const tot = document.getElementById("tm-total");
-    if (tot) tot.innerHTML = `World: <b>${fmtT(Wd.total)}</b> in 2024. The slivers are the Middle East (${fmtT(byKey.me.twh)}), Africa (${fmtT(byKey.af.twh)}) and Latin America (${fmtT(byKey.la.twh)}).`;
+    if (tot) tot.innerHTML = `World: <b>${fmtT(Wd.total)}</b> in ${Wd.year}. The slivers are the Middle East (${fmtT(byKey.me.twh)}), Africa (${fmtT(byKey.af.twh)}) and Latin America (${fmtT(byKey.la.twh)}).`;
     const leg = document.getElementById("world-legend");
     if (leg) leg.innerHTML = (
       `<span class="li"><span class="swatch" style="background:#C53A19"></span>Americas</span>` +
