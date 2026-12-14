@@ -137,7 +137,7 @@
       return tx;
     });
     /* value labels on the countries big enough to carry one */
-    const LABELLED = ["DE", "FR", "IT", "ES", "PL", "SE", "FI", "RO"];   /* Ireland and the Netherlands carry their hub's name instead */
+    const LABELLED = ["DE", "FR", "IT", "ES", "PL", "SE", "FI"];   /* Ireland and the Netherlands carry their hub's name instead; countries that sent nothing carry no label, the legend says "none" */
     const valLabs = LABELLED.map(k => {
       const [x, y] = E.anchors[k];
       const tx = el("text", { x, y, "text-anchor": "middle", "dominant-baseline": "middle" }, gLab);

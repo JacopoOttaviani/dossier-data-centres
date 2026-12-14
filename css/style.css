@@ -221,58 +221,6 @@ img, svg { max-width: 100%; display: block; }
 }
 .article p a:hover, .article .note a:hover { color: var(--petrol); border-bottom-color: var(--petrol-bright); }
 
-/* ---------- intro: text + key-figures rail ---------- */
-.intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, var(--textw)) minmax(0, 1fr);
-  gap: 52px;
-  align-items: start;
-}
-.intro-rail { align-self: start; position: sticky; top: 82px; }
-.rail-title {
-  font-family: var(--sans);
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  padding-top: 11px;
-  border-top: 2px solid var(--ink);
-}
-.rail-sub {
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--ink-2);
-  margin: 8px 0 4px;
-}
-.kf { padding: 12px 0 10px; border-bottom: 1px solid var(--cream-line); }
-.kf .n {
-  font-family: var(--serif);
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.05;
-  color: var(--petrol);
-  font-variant-numeric: tabular-nums;
-}
-.kf .n small { font-size: .55em; color: var(--ink-2); font-weight: 400; margin-left: 2px; }
-.kf .l {
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--ink-2);
-  margin-top: 4px;
-}
-.rail-foot {
-  font-family: var(--sans);
-  font-size: 11.5px;
-  color: var(--ink-3);
-  line-height: 1.45;
-  margin-top: 12px;
-}
-.rail-foot a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--cream-line); }
-.rail-foot a:hover { color: var(--petrol); border-bottom-color: var(--petrol-bright); }
-
-/* section headers */
 .section-head {
   max-width: var(--maxw);
   margin: clamp(56px, 8vw, 96px) auto 26px;
@@ -818,9 +766,6 @@ details.data-table td.hub { font-weight: 600; }
 }
 @media (max-width: 880px) {
   body { font-size: 18px; }
-  .intro-grid { grid-template-columns: 1fr; gap: 30px; }
-  .intro-rail { position: static; }
-  .rail-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
   .srclist .srcrow { grid-template-columns: 1fr; gap: 5px; }
   .world-grid { grid-template-columns: 1fr; }
   .versus { grid-template-columns: 1fr; }
@@ -839,7 +784,6 @@ details.data-table td.hub { font-weight: 600; }
 
 /* ------------------------------------------------ embedded in an iframe (e.g. a WordPress page) */
 .is-embedded .masthead { position: static; }
-.is-embedded .intro-rail { position: static; }
 .is-embedded .hero-inner { padding-top: 120px; padding-bottom: 84px; }
 .is-embedded .mast-nav .mast-logo { display: none; }
 
