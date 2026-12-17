@@ -12,7 +12,7 @@
      many do not. Ledger: research/UPDATE-2026-12-14-eu-dashboard.md.
    - world: IEA estimates for 2025 by region, with governments' own figures. */
 window.DOSSIER = {
-  updated: "December 2026",
+  updated: "January 2027",
 
   eu: { rep: 1080, gwh: 27206, mw: 5592.10, heatReused: 1.8 },
 
