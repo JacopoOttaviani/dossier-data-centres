@@ -103,7 +103,7 @@ window.DOSSIER = {
       { key: "la", name: "Latin America", area: "am", twh: 1.5, color: "#F0C4B4", light: true, at: [-60, -12],
         members: ["AR", "BO", "BR", "CL", "CO", "CR", "CU", "DO", "EC", "SV", "GT", "GY", "HT", "HN", "JM", "NI", "PA", "PY", "PE", "SR", "TT", "UY", "VE", "BZ", "BS", "BB", "AG", "DM", "GD", "KN", "LC", "VC", "CW", "AW"] },
       { key: "eu", name: "Europe", area: "eu", twh: 72, color: "#33503D", at: [16, 51],
-        note: "The IEA's Europe: the EU plus Britain, Norway, Switzerland, Iceland, Türkiye, Ukraine, Belarus, Moldova, the western Balkans and Israel.",
+        note: "The IEA's Europe: the EU plus Britain, Norway, Switzerland, Iceland, Turkey, Ukraine, Belarus, Moldova, the western Balkans and Israel.",
         members: ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "EL", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
           "AL", "BY", "BA", "GI", "IS", "IL", "XK", "ME", "MK", "NO", "MD", "RS", "CH", "TR", "UA", "UK", "AD", "LI", "MC", "SM", "VA"] },
       { key: "me", name: "Middle East", area: "mea", twh: 1.7, color: "#8C4A2F", at: [46, 25],
