@@ -462,7 +462,22 @@ details.data-table td.hub { font-weight: 600; }
 .eu-map .sea { fill: none; }
 .eu-map .tiny { stroke: var(--cream); stroke-width: 1; cursor: pointer; }
 .eu-map .yr-hatch { pointer-events: none; }
-.legend .swatch.y2024 { background: repeating-linear-gradient(45deg, rgba(32,27,18,.45) 0 1px, transparent 1px 3.6px), #8FB283; }
+/* Europe map legend: three headed groups. Stripes run bottom-left to top-right, as on the map */
+.legend .swatch.y2024 { background: repeating-linear-gradient(135deg, rgba(32,27,18,.45) 0 1px, transparent 1px 3.6px), #8FB283; }
+.legend .swatch.zero { background: #E3C3C9; }
+#eu-legend { display: block; }
+#eu-legend .lg-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 16px; padding: 12px 0; border-top: 1px solid var(--cream-line); }
+#eu-legend .lg-group:first-child { border-top: 0; padding-top: 0; }
+#eu-legend .lg-h { flex-basis: 100%; margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+#eu-legend .lg-unit { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--ink-3); }
+#eu-legend .steps { display: flex; width: 100%; }
+#eu-legend .step { flex: 1 1 0; min-width: 0; }
+#eu-legend .swatch { width: 16px; height: 12px; }
+#eu-legend .swatch.hub { width: 12px; height: 12px; margin: 0 2px; }
+#eu-legend .swatch.belt { width: 20px; }
+.flapd-key { margin-top: 8px; gap: 6px 16px; }
+.flapd-key .swatch.hub { margin: 0 2px; }
+.flapd-key .swatch.belt { width: 20px; }
 .eu-map .hub-ring { fill: none; stroke: var(--vermilion); stroke-width: 2; }
 .eu-map .hub-dot { fill: var(--vermilion); stroke: var(--cream); stroke-width: 1.5; }
 .eu-map .hub-lab {
@@ -854,7 +869,7 @@ details.data-table td.hub { font-weight: 600; }
 /* world: one circle per official national figure */
 .world-map .bub { fill-opacity: .85; stroke: var(--cream-deep); transition: opacity .2s; pointer-events: auto; cursor: pointer; }
 .world-map .bub.dim { opacity: .3; }
-.legend .swatch.nofig { background: repeating-linear-gradient(45deg, var(--land) 0 2px, #B9AA89 2px 3.4px); box-shadow: inset 0 0 0 1px var(--land-line); }
+.legend .swatch.nofig { background: radial-gradient(circle, #A08E6B 0.9px, transparent 1.3px) 0 0 / 4px 4px, radial-gradient(circle, #A08E6B 0.9px, transparent 1.3px) 2px 2px / 4px 4px, var(--land); box-shadow: inset 0 0 0 1px var(--land-line); }
 .world-sec #world-map { width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; }
 .treemap .tm.small b { font-size: 11px; white-space: nowrap; }
 .treemap .tm.small .v { font-size: 15px; }

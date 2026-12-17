@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261214b">
+<link rel="stylesheet" href="css/style.css?v=20261217b">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -52,7 +52,7 @@
     <p>Where data centres cluster, the grid strains. In Ireland they used <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/">23% of all metered electricity</a> in 2025, up from 5% a decade earlier and close to the 28% used by every home in the country. Amsterdam put new ones on hold in 2019.</p>
     <p>Artificial intelligence is bringing a new wave. Requests to plug data centres into <a href="https://dati.terna.it/connessioni/econnextion#utenti-di-consumo">Italy's high-voltage grid</a> leapt from about 30 gigawatts (GW) at the end of 2024 to 108GW in October 2026; a gigawatt is roughly the output of a large power station. Only 1.9GW has reached the final stage. Brussels wants more still: in June the European Commission <a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1903654">proposed a law</a> to triple the EU's data-centre capacity within five to seven years.</p>
     <p>Yet the EU barely knows what it has. Since 2024 every large data centre must report its energy use to the Commission. Two years on, its <a href="https://link.europa.eu/q7x39t">figures for 2025</a> cover only 15 of the 27 member countries, and Ireland is missing. In the <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026DC0500">first round</a>, just 1.8% of the heat data centres gave off was put to any use.</p>
-    <p class="note">All figures are official, except the IEA estimates in the world section. Sources are at the bottom of the page.</p>
+    <p class="note">All figures are official, except the IEA estimates in the world section. They come from many sources that count in different ways and for different years, so take them as approximations. Sources are at the bottom of the page.</p>
     </div>
   </div>
 </article>
@@ -75,7 +75,8 @@
         <div class="map-bar"><div class="map-switch" id="eu-switch" role="group" aria-label="Map view"><button type="button" data-view="rep" aria-pressed="true">Data centres</button><button type="button" data-view="gwh" aria-pressed="false">Electricity used</button><button type="button" data-view="mw" aria-pressed="false">Computer power</button></div></div>
         <div class="legend" id="eu-legend"></div>
         <p class="flapd-title">The FLAP-D hubs</p>
-        <p class="flapd-sub">Europe's five traditional data-centre cities, inside the dashed band. Counts are national, for 2025.</p>
+        <div class="legend flapd-key"><span class="li"><span class="swatch hub"></span>Europe's five traditional data-centre cities</span><span class="li"><span class="swatch belt"></span>the area they span</span></div>
+        <p class="flapd-sub">Counts are national, for 2025.</p>
         <div class="flapd-list">
           <div class="fl"><span class="letter">F</span><b>Frankfurt <small>Germany · 454 reported</small></b><p>The city has zoned where data centres may and may not go since 2022, says the <a href="https://starweb.hessen.de/cache/DRS/21/1/01061.pdf">state government</a>.</p></div>
           <div class="fl"><span class="letter">L</span><b>London <small>United Kingdom · outside the EU</small></b><p>Data centres used up West London's spare grid capacity for the rest of the decade, the <a href="https://www.london.gov.uk/sites/default/files/checked_westlondoncapacity_0.pdf">Greater London Authority</a> said in 2022.</p></div>
@@ -85,7 +86,7 @@
         </div>
       </div>
     </div>
-    <p class="viz-note">Many data centres do not report, so these figures are a floor. Hatched countries show 2024, as their 2025 figures are not out yet; pink means none on record for either year; striped, not published. Computer power is what the servers can draw, before cooling. Britain, Norway and Switzerland are outside the EU's database.</p>
+    <p class="viz-note">Many data centres do not report, so these figures are a floor. Hatched countries show 2024 because their 2025 figures are not out yet. Computer power is what the servers can draw, before cooling. Britain, Norway and Switzerland are outside the EU's database.</p>
     <details class="data-table">
       <summary>View as table</summary>
       <div class="table-scroll">
@@ -241,7 +242,7 @@
     <dl class="srclist">
       <div class="srcrow">
         <dt>Sources</dt>
-        <dd>Every figure is published by an official body as its own: an EU institution, a national statistics office, a ministry, a regulator, a public grid operator or a national laboratory. Figures that official documents attribute to consultancies, private research institutes, trade bodies or the press are left out, as are estimates built from commercial listings. The world chart uses the International Energy Agency's 2024 regional estimates, the only figures that cover every region; governments' own figures, including modelled ones like the United States', are shown beside them as rings and in the table. Where a country publishes no figure, the card says so.</dd>
+        <dd>Every figure is published by an official body as its own: an EU institution, a national statistics office, a ministry, a regulator, a public grid operator or a national laboratory. Figures that official documents attribute to consultancies, private research institutes, trade bodies or the press are left out, as are estimates built from commercial listings. The world chart uses the International Energy Agency's 2025 regional estimates, the only figures that cover every region; governments' own figures, including modelled ones like the United States', are shown beside them as rings and in the table. Where a country publishes no figure, the card says so. Because the figures come from many sources, measured in different ways and years, all comparisons between them are approximate.</dd>
       </div>
       <div class="srcrow">
         <dt>The Europe map</dt>
@@ -263,9 +264,8 @@
 <!-- ================= CREDITS (menu bar and footer come from the WordPress site) ================= -->
 <p class="credits">Concept: <a href="https://www.linkedin.com/in/jacopo-ottaviani/">Jacopo Ottaviani</a> and <a href="https://www.linkedin.com/in/stefano-liberti-43632330/">Stefano Liberti</a>. Data and design: <a href="https://www.linkedin.com/in/jacopo-ottaviani/">Jacopo Ottaviani</a>. Editing: <a href="https://www.linkedin.com/in/stefano-liberti-43632330/">Stefano Liberti</a>. Text and visualisations CC BY 4.0. Feedback and corrections: <a href="mailto:dataviz@thecormoran.com?subject=Feedback%3A%20Dossier%20N%C2%BA%203%20%E2%80%94%20Europe%27s%20Data%20Centres">dataviz@thecormoran.com</a>.</p>
 
-<script src="data/dossier-data.js?v=20261214b"></script>
-<script src="data/geo.js?v=20261214b"></script>
-<script src="js/main.js?v=20261214b"></script>
-<script src="js/compare.js?v=20261214c" data-version="v2" data-other="v1/"></script>
+<script src="data/dossier-data.js?v=20261217b"></script>
+<script src="data/geo.js?v=20261217b"></script>
+<script src="js/main.js?v=20261217b"></script>
 </body>
 </html>

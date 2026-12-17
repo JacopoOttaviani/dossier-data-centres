@@ -86,19 +86,21 @@
     const fmtP = m => m >= 10 ? fmtN(Math.round(m)) + " MW" : m.toFixed(1) + " MW";
     const VIEWS = {
       rep: {
-        breaks: [10, 25, 50, 100], labels: ["none", "1–9", "10–24", "25–49", "50–99", "100 or more"],
+        breaks: [10, 25, 50, 100], labels: ["1–9", "10–24", "25–49", "50–99", "100 or more"],
         value: r => r.rep, fmt: r => fmtN(r.rep),
-        key: "Data centres that reported"
+        key: "How many data centres reported, 2025"
       },
       gwh: {
-        breaks: [100, 500, 1000, 3000], labels: ["none", "under 100 GWh", "100–499", "500–999", "1–3 TWh", "3 TWh or more"],
+        breaks: [100, 500, 1000, 3000], labels: ["under 100", "100–499", "500–999", "1,000–2,999", "3,000 or more"],
         value: r => r.gwh, fmt: r => fmtE(r.gwh),
-        key: "Electricity they reported using"
+        key: "Electricity they used in 2025, in gigawatt-hours (GWh)",
+        unit: "1,000 GWh make one terawatt-hour (TWh)"
       },
       mw: {
-        breaks: [10, 50, 250, 1000], labels: ["none", "under 10 MW", "10–49", "50–249", "250–999", "1,000 MW or more"],
+        breaks: [10, 50, 250, 1000], labels: ["under 10", "10–49", "50–249", "250–999", "1,000 or more"],
         value: r => r.mw, fmt: r => fmtP(r.mw),
-        key: "Power of the computers they reported"
+        key: "Power of their computers in 2025, in megawatts (MW)",
+        unit: "what the servers can draw, before cooling"
       }
     };
     let view = "rep";
@@ -114,11 +116,13 @@
     const svg = el("svg", { viewBox: `0 0 ${E.w} ${E.h}`, role: "img",
       "aria-label": "Map of Europe: what large data centres reported to the EU, by country, with the five FLAP-D hubs and the area they span marked" }, host);
     svg.classList.add("eu-map");
-    /* stripes for "not published"; fine hatching laid over 2024 figures */
+    /* dots for "not published", so it cannot be mistaken for the fine
+       hatching laid over 2024 figures */
     const defs = el("defs", {}, svg);
-    const pNo = el("pattern", { id: "eu-nofig", width: 7, height: 7, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-    el("rect", { width: 7, height: 7, fill: LAND }, pNo);
-    el("rect", { width: 2.6, height: 7, fill: "#B9AA89" }, pNo);
+    const pNo = el("pattern", { id: "eu-nofig", width: 10, height: 10, patternUnits: "userSpaceOnUse" }, defs);
+    el("rect", { width: 10, height: 10, fill: LAND }, pNo);
+    el("circle", { cx: 2.5, cy: 2.5, r: 2, fill: "#A08E6B" }, pNo);
+    el("circle", { cx: 7.5, cy: 7.5, r: 2, fill: "#A08E6B" }, pNo);
     const pYr = el("pattern", { id: "eu-y2024", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
     el("rect", { width: 1.3, height: 6, fill: "#201B12", "fill-opacity": 0.42 }, pYr);
     const gCtx = el("g", {}, svg), gData = el("g", {}, svg), gYr = el("g", {}, svg), gTiny = el("g", {}, svg),
@@ -253,16 +257,19 @@
         t.setAttribute("fill", dark ? CREAM : "#201B12");
       });
       /* legend */
+      /* two groups, each with a heading: the colour scale, and what the other
+         fills mean where there is no 2025 figure. The FLAP-D marks are keyed
+         in the FLAP-D box below it. */
       const V = VIEWS[view];
-      const cols = [NONE].concat(RAMP);
       legend.innerHTML =
-        `<span class="li" style="flex-basis:100%">${V.key}</span>` +
-        `<span class="steps">${V.labels.map((l, i) => `<span class="step"><i style="background:${cols[i]}"></i>${l}</span>`).join("")}</span>` +
-        `<span class="li"><span class="swatch y2024"></span>2024 figure; 2025 not out yet</span>` +
-        `<span class="li"><span class="swatch nofig"></span>not published</span>` +
-        `<span class="li"><span class="swatch none"></span>outside the EU</span>` +
-        `<span class="li"><span class="swatch hub"></span>FLAP-D hub</span>` +
-        `<span class="li"><span class="swatch belt"></span>the FLAP-D area</span>`;
+        `<div class="lg-group"><p class="lg-h">${V.key}</p>` +
+        `<span class="steps">${V.labels.map((l, i) => `<span class="step"><i style="background:${RAMP[i]}"></i>${l}</span>`).join("")}</span>` +
+        (V.unit ? `<p class="lg-unit">${V.unit}</p>` : "") + `</div>` +
+        `<div class="lg-group"><p class="lg-h">Where there is no figure for 2025</p>` +
+        `<span class="li"><span class="swatch y2024"></span>hatched: figure for 2024 instead</span>` +
+        `<span class="li"><span class="swatch zero"></span>none reported</span>` +
+        `<span class="li"><span class="swatch nofig"></span>not published by the EU</span>` +
+        `<span class="li"><span class="swatch none"></span>outside the EU</span></div>`;
     }
     const legend = document.getElementById("eu-legend");
 
